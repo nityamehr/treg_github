@@ -281,7 +281,7 @@ $(document).ready(function () {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+workflowr <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -292,8 +292,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> </a>
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -306,9 +306,9 @@ aria-hidden="true"></span> </a>
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 1
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 2
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 1
+aria-hidden="true"></span> 0
 </p>
 <p>
 <strong>Knit directory:</strong> <code>treg_github/</code> <span
@@ -331,36 +331,33 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown file has unstaged changes. To know which version of
-the R Markdown file created these results, you’ll want to first commit
-it to the Git repo. If you’re still working on the analysis, you can
-ignore this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree6208b879896d82a81251534c8237234b1f26b2e1targetblank6208b87a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree56dd9fef9058bbfa012e1f4fd700a968349d3094targetblank56dd9fea">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/nityamehr/treg_github/tree/6208b879896d82a81251534c8237234b1f26b2e1" target="_blank">6208b87</a>
+<a href="https://github.com/nityamehr/treg_github/tree/56dd9fef9058bbfa012e1f4fd700a968349d3094" target="_blank">56dd9fe</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree6208b879896d82a81251534c8237234b1f26b2e1targetblank6208b87a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree56dd9fef9058bbfa012e1f4fd700a968349d3094targetblank56dd9fea"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -370,7 +367,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/nityamehr/treg_github/tree/6208b879896d82a81251534c8237234b1f26b2e1" target="_blank">6208b87</a>.
+<a href="https://github.com/nityamehr/treg_github/tree/56dd9fef9058bbfa012e1f4fd700a968349d3094" target="_blank">56dd9fe</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -392,9 +389,6 @@ Untracked files:
     Untracked:  mde_centroids.csv
     Untracked:  ptregs_mapped.pdf
     Untracked:  treg_mde.csv
-
-Unstaged changes:
-    Modified:   analysis/index.Rmd
 
 </code></pre>
 <p>
@@ -438,6 +432,41 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/nityamehr/treg_github/56dd9fef9058bbfa012e1f4fd700a968349d3094/docs/index.html" target="_blank">56dd9fe</a>
+</td>
+<td>
+Nitya Mehrotra
+</td>
+<td>
+2026-09-01
+</td>
+<td>
+Fix homepage typo
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/nityamehr/treg_github/blob/b342d585394336a4dd4e0c4f0d5192842ddd7b37/analysis/index.Rmd" target="_blank">b342d58</a>
+</td>
+<td>
+Nitya Mehrotra
+</td>
+<td>
+2026-09-01
+</td>
+<td>
+workflowr::wflow_publish(c("analysis/Treg_Workflow.Rmd",
+"analysis/index.Rmd"))
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -584,7 +613,7 @@ Start workflowr project.
 </div>
 <div id="immgent-treg" class="section level1">
 <h1>immgenT Treg</h1>
-<p>This site contains the analysis workflow for the immgenT Treg</p>
+<p>This site contains the analysis workflow for immgenT Treg</p>
 <div id="main-figures" class="section level2">
 <h2>Main Figures</h2>
 <ul>
