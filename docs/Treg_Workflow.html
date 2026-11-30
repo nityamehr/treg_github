@@ -377,7 +377,7 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-09-01
+<strong>Last updated:</strong> 2026-11-30
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -508,15 +508,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtreeb342d585394336a4dd4e0c4f0d5192842ddd7b37targetblankb342d58a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree6415fac481b01c15ccbef4cde6e265ebfdbfa6dbtargetblank6415faca">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/nityamehr/treg_github/tree/b342d585394336a4dd4e0c4f0d5192842ddd7b37" target="_blank">b342d58</a>
+<a href="https://github.com/nityamehr/treg_github/tree/6415fac481b01c15ccbef4cde6e265ebfdbfa6db" target="_blank">6415fac</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtreeb342d585394336a4dd4e0c4f0d5192842ddd7b37targetblankb342d58a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomnityamehrtreggithubtree6415fac481b01c15ccbef4cde6e265ebfdbfa6dbtargetblank6415faca"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -526,7 +526,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/nityamehr/treg_github/tree/b342d585394336a4dd4e0c4f0d5192842ddd7b37" target="_blank">b342d58</a>.
+<a href="https://github.com/nityamehr/treg_github/tree/6415fac481b01c15ccbef4cde6e265ebfdbfa6db" target="_blank">6415fac</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -542,9 +542,13 @@ were generated:
 <pre><code>
 Ignored files:
     Ignored:    .DS_Store
+    Ignored:    .Rhistory
     Ignored:    .Rproj.user/
 
 Untracked files:
+    Untracked:  analysis/mde_centroids.csv
+    Untracked:  analysis/ptregs_mapped_level2.pdf
+    Untracked:  analysis/treg_mde.csv
     Untracked:  mde_centroids.csv
     Untracked:  ptregs_mapped.pdf
     Untracked:  treg_mde.csv
@@ -592,6 +596,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/nityamehr/treg_github/blob/6415fac481b01c15ccbef4cde6e265ebfdbfa6db/analysis/Treg_Workflow.Rmd" target="_blank">6415fac</a>
+</td>
+<td>
+Nitya Mehrotra
+</td>
+<td>
+2026-11-30
+</td>
+<td>
+Updated Treg analysis
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/nityamehr/treg_github/72e87f31bb60d6df91dcf90221eb02377c7cb038/docs/Treg_Workflow.html" target="_blank">72e87f3</a>
+</td>
+<td>
+Nitya Mehrotra
+</td>
+<td>
+2026-09-01
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -1389,7 +1427,10 @@ Nitya Mehrotra
 </div>
 <div id="figure-1h" class="section level2">
 <h2>Figure 1h</h2>
-<pre class="r"><code>mypal_level2_all &lt;- ZemmourLib::immgent_colors$level2
+<pre class="r"><code>mypal_level2_all &lt;- setNames(
+  as.character(color_palette$V2),
+  trimws(as.character(color_palette$V1))
+)
 
 names(mypal_level2_all)[names(mypal_level2_all) == &quot;Treg_cl1&quot;] &lt;- &quot;Treg.A&quot;
 names(mypal_level2_all)[names(mypal_level2_all) == &quot;Treg_cl2&quot;] &lt;- &quot;Treg.D&quot;
@@ -1399,12 +1440,14 @@ names(mypal_level2_all)[names(mypal_level2_all) == &quot;Treg_cl6&quot;] &lt;- &
 names(mypal_level2_all)[names(mypal_level2_all) == &quot;Treg_cl8&quot;] &lt;- &quot;Treg.E&quot;
 
 
+
 treg_mde &lt;- as.data.frame(
   treg_object_clean@reductions$mde_incremental@cell.embeddings
 )
 
-treg_mde$level2 &lt;- treg_object_clean$annotation_level2
-
+treg_mde$level2 &lt;- trimws(as.character(
+  treg_object_clean$annotation_level2
+))
 
 write.csv(
   treg_mde,
@@ -1414,6 +1457,7 @@ write.csv(
 )
 
 
+
 mde_centroids &lt;- treg_mde %&gt;%
   group_by(level2) %&gt;%
   summarise(
@@ -1421,9 +1465,10 @@ mde_centroids &lt;- treg_mde %&gt;%
     mdeincremental_2 = mean(mdeincremental_2),
     .groups = &quot;drop&quot;
   ) %&gt;%
-  column_to_rownames(&quot;level2&quot;)
+  tibble::column_to_rownames(&quot;level2&quot;)
 
 mde_centroids$level2 &lt;- rownames(mde_centroids)
+
 
 
 mde_centroids[&quot;Treg.A&quot;, &quot;mdeincremental_1&quot;] &lt;- -0.50
@@ -1432,17 +1477,17 @@ mde_centroids[&quot;Treg.A&quot;, &quot;mdeincremental_2&quot;] &lt;- -1.19
 mde_centroids[&quot;Treg.B&quot;, &quot;mdeincremental_1&quot;] &lt;- -0.03
 mde_centroids[&quot;Treg.B&quot;, &quot;mdeincremental_2&quot;] &lt;- -0.05
 
-mde_centroids[&quot;Treg.C&quot;, &quot;mdeincremental_1&quot;] &lt;- 0.003
-mde_centroids[&quot;Treg.C&quot;, &quot;mdeincremental_2&quot;] &lt;- 0.72
+mde_centroids[&quot;Treg.C&quot;, &quot;mdeincremental_1&quot;] &lt;- 0.72
+mde_centroids[&quot;Treg.C&quot;, &quot;mdeincremental_2&quot;] &lt;- 0.003
 
-mde_centroids[&quot;Treg.D&quot;, &quot;mdeincremental_1&quot;] &lt;- 0.87
-mde_centroids[&quot;Treg.D&quot;, &quot;mdeincremental_2&quot;] &lt;- -0.35
+mde_centroids[&quot;Treg.D&quot;, &quot;mdeincremental_1&quot;] &lt;- -0.35
+mde_centroids[&quot;Treg.D&quot;, &quot;mdeincremental_2&quot;] &lt;- 0.87
 
-mde_centroids[&quot;Treg.E&quot;, &quot;mdeincremental_1&quot;] &lt;- 1.10
-mde_centroids[&quot;Treg.E&quot;, &quot;mdeincremental_2&quot;] &lt;- -0.92
+mde_centroids[&quot;Treg.E&quot;, &quot;mdeincremental_1&quot;] &lt;- -0.92
+mde_centroids[&quot;Treg.E&quot;, &quot;mdeincremental_2&quot;] &lt;- 1.10
 
-mde_centroids[&quot;Treg.F&quot;, &quot;mdeincremental_1&quot;] &lt;- 0.43
-mde_centroids[&quot;Treg.F&quot;, &quot;mdeincremental_2&quot;] &lt;- -0.05
+mde_centroids[&quot;Treg.F&quot;, &quot;mdeincremental_1&quot;] &lt;- 0.5
+mde_centroids[&quot;Treg.F&quot;, &quot;mdeincremental_2&quot;] &lt;- 1.5
 
 
 write.csv(
@@ -1534,53 +1579,63 @@ Nitya Mehrotra
 </table>
 </div>
 </div>
-<pre class="r"><code>line_pairs_All &lt;- line_pairs_All %&gt;%
+<pre class="r"><code>centroids_x &lt;- data.frame(
+  X1 = trimws(as.character(mde_centroids$level2)),
+  x  = mde_centroids$mdeincremental_1,
+  y  = mde_centroids$mdeincremental_2,
+  stringsAsFactors = FALSE
+)
+
+centroids_y &lt;- data.frame(
+  X2   = trimws(as.character(mde_centroids$level2)),
+  xend = mde_centroids$mdeincremental_1,
+  yend = mde_centroids$mdeincremental_2,
+  stringsAsFactors = FALSE
+)
+
+raw_pairs &lt;- read.csv(
+  &quot;/Users/nityamehrotra/Library/CloudStorage/Box-Box/ZemmourLab_Nitya/Tregs/testAll.csv&quot;,
+  stringsAsFactors = FALSE
+) %&gt;%
   mutate(
     X1 = trimws(as.character(X1)),
     X2 = trimws(as.character(X2)),
     X3 = as.numeric(X3)
-  ) %&gt;%
-  filter(
-    X1 != X2,
-    X3 &gt; 0.1
   )
 
 
-centroids_x &lt;- mde_centroids %&gt;%
-  as.data.frame() %&gt;%
+
+print(
+  raw_pairs %&gt;%
+    filter(X1 == &quot;Treg.A&quot; | X2 == &quot;Treg.A&quot;) %&gt;%
+    arrange(desc(X3))
+)</code></pre>
+<pre><code>       X1     X2   X3
+1  Treg.A Treg.D 0.23
+2  Treg.D Treg.A 0.23
+3  Treg.A Treg.B 0.22
+4  Treg.B Treg.A 0.22
+5  Treg.A Treg.F 0.14
+6  Treg.F Treg.A 0.14
+7  Treg.A Treg.E 0.11
+8  Treg.E Treg.A 0.11
+9  Treg.A Treg.C 0.09
+10 Treg.C Treg.A 0.09
+11 Treg.A Treg.A 0.00</code></pre>
+<pre class="r"><code>line_pairs_All &lt;- raw_pairs %&gt;%
   mutate(
-    level2 = trimws(as.character(level2))
+    pair1 = pmin(X1, X2),
+    pair2 = pmax(X1, X2)
   ) %&gt;%
-  select(
-    level2,
-    mdeincremental_1,
-    mdeincremental_2
+  group_by(pair1, pair2) %&gt;%
+  summarise(
+    X3 = max(X3),
+    .groups = &quot;drop&quot;
   ) %&gt;%
   rename(
-    X1 = level2,
-    x = mdeincremental_1,
-    y = mdeincremental_2
-  )
-
-
-centroids_y &lt;- mde_centroids %&gt;%
-  as.data.frame() %&gt;%
-  mutate(
-    level2 = trimws(as.character(level2))
+    X1 = pair1,
+    X2 = pair2
   ) %&gt;%
-  select(
-    level2,
-    mdeincremental_1,
-    mdeincremental_2
-  ) %&gt;%
-  rename(
-    X2 = level2,
-    xend = mdeincremental_1,
-    yend = mdeincremental_2
-  )
-
-
-line_pairs_All &lt;- line_pairs_All %&gt;%
   left_join(
     centroids_x,
     by = &quot;X1&quot;
@@ -1590,38 +1645,49 @@ line_pairs_All &lt;- line_pairs_All %&gt;%
     by = &quot;X2&quot;
   ) %&gt;%
   filter(
-    !is.na(x),
-    !is.na(y),
-    !is.na(xend),
-    !is.na(yend)
+    complete.cases(x, y, xend, yend)
+  ) %&gt;%
+  mutate(
+    log2 = log2(X3)
   )
 
 
-line_pairs_All$log2 &lt;- log2(
-  line_pairs_All$X3
-)
-
-
 print(
-  line_pairs_All %&gt;%
-    select(
-      X1,
-      X2,
-      X3,
-      x,
-      y,
-      xend,
-      yend
-    )
+  line_pairs_All[, c(&quot;X1&quot;, &quot;X2&quot;, &quot;X3&quot;, &quot;x&quot;, &quot;y&quot;, &quot;xend&quot;, &quot;yend&quot;)]
 )</code></pre>
-<pre><code>[1] X1   X2   X3   x    y    xend yend
-&lt;0 rows&gt; (or 0-length row.names)</code></pre>
+<pre><code># A tibble: 21 × 7
+   X1     X2        X3     x     y  xend   yend
+   &lt;chr&gt;  &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+ 1 Treg.A Treg.A  0    -0.5  -1.19 -0.5  -1.19 
+ 2 Treg.A Treg.B  0.22 -0.5  -1.19 -0.03 -0.05 
+ 3 Treg.A Treg.C  0.09 -0.5  -1.19  0.72  0.003
+ 4 Treg.A Treg.D  0.23 -0.5  -1.19 -0.35  0.87 
+ 5 Treg.A Treg.E  0.11 -0.5  -1.19 -0.92  1.1  
+ 6 Treg.A Treg.F  0.14 -0.5  -1.19  0.5   1.5  
+ 7 Treg.B Treg.B  0    -0.03 -0.05 -0.03 -0.05 
+ 8 Treg.B Treg.C  0.99 -0.03 -0.05  0.72  0.003
+ 9 Treg.B Treg.D  1.67 -0.03 -0.05 -0.35  0.87 
+10 Treg.B Treg.E  0.33 -0.03 -0.05 -0.92  1.1  
+# ℹ 11 more rows</code></pre>
 <pre class="r"><code>cat(
   &quot;Number of Jaccard lines to plot:&quot;,
   nrow(line_pairs_All),
   &quot;\n&quot;
 )</code></pre>
-<pre><code>Number of Jaccard lines to plot: 0 </code></pre>
+<pre><code>Number of Jaccard lines to plot: 21 </code></pre>
+<pre class="r"><code>print(
+  line_pairs_All %&gt;%
+    filter(X1 == &quot;Treg.A&quot; | X2 == &quot;Treg.A&quot;)
+)</code></pre>
+<pre><code># A tibble: 6 × 8
+  X1     X2        X3     x     y  xend   yend    log2
+  &lt;chr&gt;  &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1 Treg.A Treg.A  0     -0.5 -1.19 -0.5  -1.19  -Inf   
+2 Treg.A Treg.B  0.22  -0.5 -1.19 -0.03 -0.05    -2.18
+3 Treg.A Treg.C  0.09  -0.5 -1.19  0.72  0.003   -3.47
+4 Treg.A Treg.D  0.23  -0.5 -1.19 -0.35  0.87    -2.12
+5 Treg.A Treg.E  0.11  -0.5 -1.19 -0.92  1.1     -3.18
+6 Treg.A Treg.F  0.14  -0.5 -1.19  0.5   1.5     -2.84</code></pre>
 <pre class="r"><code>centroids_plot &lt;- mde_centroids %&gt;%
   as.data.frame() %&gt;%
   filter(
@@ -1630,6 +1696,7 @@ print(
       line_pairs_All$X2
     )
   )
+
 
 
 All_plot_legend &lt;- ggplot() +
@@ -1683,7 +1750,7 @@ All_plot_legend &lt;- ggplot() +
   ) +
 
   scale_linewidth(
-    range = c(0.5, 4)
+    range = c(0.3, 3)
   ) +
 
   theme_classic()
@@ -6243,7 +6310,7 @@ dp_list &lt;- lapply(cluster_levels, function(cl) {
   )
 })
 
-dp_df &lt;- dplyr::bind_rows(dp_list)
+dp_df &lt;- bind_rows(dp_list)
 
 dp_df$annotation_level2 &lt;- factor(
   dp_df$annotation_level2,
@@ -8374,22 +8441,23 @@ loaded via a namespace (and not attached):
  [76] getPass_0.2-4          cluster_2.1.8.1        reshape2_1.4.5        
  [79] generics_0.1.4         gtable_0.3.6           spatstat.data_3.1-9   
  [82] tzdb_0.5.0             data.table_1.18.2.1    hms_1.1.4             
- [85] car_3.1-3              spatstat.geom_3.6-1    RcppAnnoy_0.0.23      
- [88] RANN_2.6.2             pillar_1.11.1          limma_3.66.0          
- [91] babelgene_22.9         spam_2.11-1            RcppHNSW_0.6.0        
- [94] later_1.4.8            splines_4.5.2          lattice_0.22-7        
- [97] deldir_2.0-4           survival_3.8-3         tidyselect_1.2.1      
-[100] miniUI_0.1.2           pbapply_1.7-4          knitr_1.51            
-[103] git2r_0.36.2           gridExtra_2.3          scattermore_1.2       
-[106] xfun_0.57              statmod_1.5.1          matrixStats_1.5.0     
-[109] stringi_1.8.7          lazyeval_0.2.3         yaml_2.3.12           
-[112] evaluate_1.0.5         codetools_0.2-20       cli_3.6.5             
-[115] uwot_0.2.4             xtable_1.8-8           reticulate_1.44.1     
-[118] processx_3.8.6         jquerylib_0.1.4        dichromat_2.0-0.1     
-[121] Rcpp_1.1.1             spatstat.random_3.4-3  globals_0.19.1        
-[124] png_0.1-9              spatstat.univar_3.1-5  parallel_4.5.2        
-[127] assertthat_0.2.1       dotCall64_1.2          listenv_0.10.1        
-[130] ggridges_0.5.7         rlang_1.1.7            fastmatch_1.1-6       </code></pre>
+ [85] utf8_1.2.6             car_3.1-3              spatstat.geom_3.6-1   
+ [88] RcppAnnoy_0.0.23       RANN_2.6.2             pillar_1.11.1         
+ [91] limma_3.66.0           babelgene_22.9         spam_2.11-1           
+ [94] RcppHNSW_0.6.0         later_1.4.8            splines_4.5.2         
+ [97] lattice_0.22-7         deldir_2.0-4           survival_3.8-3        
+[100] tidyselect_1.2.1       miniUI_0.1.2           pbapply_1.7-4         
+[103] knitr_1.51             git2r_0.36.2           gridExtra_2.3         
+[106] scattermore_1.2        xfun_0.57              statmod_1.5.1         
+[109] matrixStats_1.5.0      stringi_1.8.7          lazyeval_0.2.3        
+[112] yaml_2.3.12            evaluate_1.0.5         codetools_0.2-20      
+[115] cli_3.6.5              uwot_0.2.4             xtable_1.8-8          
+[118] reticulate_1.44.1      processx_3.8.6         jquerylib_0.1.4       
+[121] dichromat_2.0-0.1      Rcpp_1.1.1             spatstat.random_3.4-3 
+[124] globals_0.19.1         png_0.1-9              spatstat.univar_3.1-5 
+[127] parallel_4.5.2         assertthat_0.2.1       dotCall64_1.2         
+[130] listenv_0.10.1         ggridges_0.5.7         rlang_1.1.7           
+[133] fastmatch_1.1-6       </code></pre>
 </div>
 </div>
 </div>
