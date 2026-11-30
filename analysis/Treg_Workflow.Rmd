@@ -180,7 +180,10 @@ pheatmap(
 ```
 ## Figure 1h
 ```{r 1h - clonotype sharing MDE}
-mypal_level2_all <- ZemmourLib::immgent_colors$level2
+mypal_level2_all <- setNames(
+  as.character(color_palette$V2),
+  trimws(as.character(color_palette$V1))
+)
 
 names(mypal_level2_all)[names(mypal_level2_all) == "Treg_cl1"] <- "Treg.A"
 names(mypal_level2_all)[names(mypal_level2_all) == "Treg_cl2"] <- "Treg.D"
@@ -190,12 +193,14 @@ names(mypal_level2_all)[names(mypal_level2_all) == "Treg_cl6"] <- "Treg.C"
 names(mypal_level2_all)[names(mypal_level2_all) == "Treg_cl8"] <- "Treg.E"
 
 
+
 treg_mde <- as.data.frame(
   treg_object_clean@reductions$mde_incremental@cell.embeddings
 )
 
-treg_mde$level2 <- treg_object_clean$annotation_level2
-
+treg_mde$level2 <- trimws(as.character(
+  treg_object_clean$annotation_level2
+))
 
 write.csv(
   treg_mde,
@@ -205,6 +210,7 @@ write.csv(
 )
 
 
+
 mde_centroids <- treg_mde %>%
   group_by(level2) %>%
   summarise(
@@ -212,9 +218,10 @@ mde_centroids <- treg_mde %>%
     mdeincremental_2 = mean(mdeincremental_2),
     .groups = "drop"
   ) %>%
-  column_to_rownames("level2")
+  tibble::column_to_rownames("level2")
 
 mde_centroids$level2 <- rownames(mde_centroids)
+
 
 
 mde_centroids["Treg.A", "mdeincremental_1"] <- -0.50
@@ -223,17 +230,17 @@ mde_centroids["Treg.A", "mdeincremental_2"] <- -1.19
 mde_centroids["Treg.B", "mdeincremental_1"] <- -0.03
 mde_centroids["Treg.B", "mdeincremental_2"] <- -0.05
 
-mde_centroids["Treg.C", "mdeincremental_1"] <- 0.003
-mde_centroids["Treg.C", "mdeincremental_2"] <- 0.72
+mde_centroids["Treg.C", "mdeincremental_1"] <- 0.72
+mde_centroids["Treg.C", "mdeincremental_2"] <- 0.003
 
-mde_centroids["Treg.D", "mdeincremental_1"] <- 0.87
-mde_centroids["Treg.D", "mdeincremental_2"] <- -0.35
+mde_centroids["Treg.D", "mdeincremental_1"] <- -0.35
+mde_centroids["Treg.D", "mdeincremental_2"] <- 0.87
 
-mde_centroids["Treg.E", "mdeincremental_1"] <- 1.10
-mde_centroids["Treg.E", "mdeincremental_2"] <- -0.92
+mde_centroids["Treg.E", "mdeincremental_1"] <- -0.92
+mde_centroids["Treg.E", "mdeincremental_2"] <- 1.10
 
-mde_centroids["Treg.F", "mdeincremental_1"] <- 0.43
-mde_centroids["Treg.F", "mdeincremental_2"] <- -0.05
+mde_centroids["Treg.F", "mdeincremental_1"] <- 0.5
+mde_centroids["Treg.F", "mdeincremental_2"] <- 1.5
 
 
 write.csv(
@@ -289,53 +296,54 @@ points_centroids <- ggplot() +
 points_centroids
 
 
-line_pairs_All <- line_pairs_All %>%
+centroids_x <- data.frame(
+  X1 = trimws(as.character(mde_centroids$level2)),
+  x  = mde_centroids$mdeincremental_1,
+  y  = mde_centroids$mdeincremental_2,
+  stringsAsFactors = FALSE
+)
+
+centroids_y <- data.frame(
+  X2   = trimws(as.character(mde_centroids$level2)),
+  xend = mde_centroids$mdeincremental_1,
+  yend = mde_centroids$mdeincremental_2,
+  stringsAsFactors = FALSE
+)
+
+raw_pairs <- read.csv(
+  "/Users/nityamehrotra/Library/CloudStorage/Box-Box/ZemmourLab_Nitya/Tregs/testAll.csv",
+  stringsAsFactors = FALSE
+) %>%
   mutate(
     X1 = trimws(as.character(X1)),
     X2 = trimws(as.character(X2)),
     X3 = as.numeric(X3)
-  ) %>%
-  filter(
-    X1 != X2,
-    X3 > 0.1
   )
 
 
-centroids_x <- mde_centroids %>%
-  as.data.frame() %>%
+
+print(
+  raw_pairs %>%
+    filter(X1 == "Treg.A" | X2 == "Treg.A") %>%
+    arrange(desc(X3))
+)
+
+
+
+line_pairs_All <- raw_pairs %>%
   mutate(
-    level2 = trimws(as.character(level2))
+    pair1 = pmin(X1, X2),
+    pair2 = pmax(X1, X2)
   ) %>%
-  select(
-    level2,
-    mdeincremental_1,
-    mdeincremental_2
+  group_by(pair1, pair2) %>%
+  summarise(
+    X3 = max(X3),
+    .groups = "drop"
   ) %>%
   rename(
-    X1 = level2,
-    x = mdeincremental_1,
-    y = mdeincremental_2
-  )
-
-
-centroids_y <- mde_centroids %>%
-  as.data.frame() %>%
-  mutate(
-    level2 = trimws(as.character(level2))
+    X1 = pair1,
+    X2 = pair2
   ) %>%
-  select(
-    level2,
-    mdeincremental_1,
-    mdeincremental_2
-  ) %>%
-  rename(
-    X2 = level2,
-    xend = mdeincremental_1,
-    yend = mdeincremental_2
-  )
-
-
-line_pairs_All <- line_pairs_All %>%
   left_join(
     centroids_x,
     by = "X1"
@@ -345,37 +353,30 @@ line_pairs_All <- line_pairs_All %>%
     by = "X2"
   ) %>%
   filter(
-    !is.na(x),
-    !is.na(y),
-    !is.na(xend),
-    !is.na(yend)
+    complete.cases(x, y, xend, yend)
+  ) %>%
+  mutate(
+    log2 = log2(X3)
   )
 
 
-line_pairs_All$log2 <- log2(
-  line_pairs_All$X3
-)
-
-
 print(
-  line_pairs_All %>%
-    select(
-      X1,
-      X2,
-      X3,
-      x,
-      y,
-      xend,
-      yend
-    )
+  line_pairs_All[, c("X1", "X2", "X3", "x", "y", "xend", "yend")]
 )
-
 
 cat(
   "Number of Jaccard lines to plot:",
   nrow(line_pairs_All),
   "\n"
 )
+
+
+
+print(
+  line_pairs_All %>%
+    filter(X1 == "Treg.A" | X2 == "Treg.A")
+)
+
 
 
 centroids_plot <- mde_centroids %>%
@@ -386,6 +387,7 @@ centroids_plot <- mde_centroids %>%
       line_pairs_All$X2
     )
   )
+
 
 
 All_plot_legend <- ggplot() +
@@ -439,7 +441,7 @@ All_plot_legend <- ggplot() +
   ) +
 
   scale_linewidth(
-    range = c(0.5, 4)
+    range = c(0.3, 3)
   ) +
 
   theme_classic()
@@ -2989,7 +2991,7 @@ dp_list <- lapply(cluster_levels, function(cl) {
   )
 })
 
-dp_df <- dplyr::bind_rows(dp_list)
+dp_df <- bind_rows(dp_list)
 
 dp_df$annotation_level2 <- factor(
   dp_df$annotation_level2,
